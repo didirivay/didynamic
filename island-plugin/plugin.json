@@ -1,0 +1,42 @@
+{
+  "id": "metrolist",
+  "version": "1.0.0",
+  "sdk": "1.1",
+  "name": "meta.name",
+  "description": "meta.description",
+  "author": "Metrolist Dynamic Island Local Integration",
+  "icon": "icon.svg",
+  "background": "background.js",
+  "modules": [
+    {
+      "id": "hub",
+      "title": "hub.title",
+      "icon": "icon.svg",
+      "panel": "hub.html",
+      "size": {
+        "width": 560,
+        "height": 280
+      },
+      "enabledByDefault": true
+    },
+    {
+      "id": "lyrics",
+      "title": "lyrics.title",
+      "icon": "icon.svg",
+      "panel": "lyrics.html",
+      "size": {
+        "width": 560,
+        "height": 240
+      },
+      "enabledByDefault": true
+    }
+  ],
+  "permissions": [
+    "provider:music",
+    "media:control",
+    "network:lrclib.net",
+    "fs:read:$LOCALAPPDATA/Programs/Metrolist/island-plugin/state/**",
+    "launch:$LOCALAPPDATA/Programs/Metrolist/app/Metrolist.exe",
+    "launch:$LOCALAPPDATA/Programs/Metrolist/island-plugin/metrolist-ctl.exe"
+  ]
+}

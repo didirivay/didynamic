@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "name": "Metrolist",
+    "description": "Cari lagu, putar playlist koleksi, baca lirik sinkron, dan buka Metrolist langsung dari Dynamic Island."
+  },
+  "hub": {
+    "title": "Metrolist",
+    "openApp": "Buka Metrolist",
+    "prevTrack": "Lagu sebelumnya",
+    "playTrack": "Putar lagu",
+    "pauseTrack": "Jeda lagu",
+    "nextTrack": "Lagu berikutnya",
+    "tabSearch": "Cari Lagu",
+    "tabPlaylists": "Playlist",
+    "tabApi": "Remote API",
+    "searchLabel": "Cari di YouTube Music",
+    "searchPlaceholder": "Ketik judul lagu atau penyanyi...",
+    "searchButton": "Cari",
+    "searchIdle": "Ketik judul lagu atau nama penyanyi untuk langsung diputar di Metrolist.",
+    "searching": "Mencari lagu lewat Metrolist...",
+    "noResults": "Lagu tidak ditemukan. Coba kata kunci lain.",
+    "playlistsLoading": "Memuat daftar playlist Metrolist Anda...",
+    "playlistsEmpty": "Belum ada playlist di koleksi Metrolist Anda.",
+    "backToPlaylists": "Kembali ke Daftar Playlist",
+    "playNow": "Putar",
+    "shufflePlay": "Acak",
+    "refresh": "Muat Ulang",
+    "songsUnit": "lagu",
+    "noTrack": "Metrolist siap. Pilih lagu atau tekan Putar.",
+    "apiConnected": "API Terhubung",
+    "apiSetupNeeded": "Hubungkan API",
+    "apiGuideTitle": "Hubungkan Remote API Metrolist (Cukup Sekali)",
+    "apiStep1": "1. Buka Metrolist > Settings > Integrations > Remote API.",
+    "apiStep2": "2. Aktifkan Enable remote API, klik Add client, lalu salin tokennya.",
+    "apiStep3": "3. Tempel token di bawah ini lalu klik Simpan & Hubungkan.",
+    "portLabel": "Port",
+    "tokenLabel": "Token Client",
+    "tokenPlaceholder": "Tempel token dari Metrolist...",
+    "saveConnect": "Simpan & Hubungkan",
+    "saving": "Menghubungkan..."
+  },
+  "lyrics": {
+    "title": "Lirik",
+    "idle": "Putar lagu di Metrolist untuk menampilkan lirik sinkron otomatis.",
+    "loading": "Mengambil lirik lagu...",
+    "instrumental": "Lagu instrumental (tanpa lirik vokal).",
+    "notFound": "Lirik untuk lagu ini belum tersedia di LRCLIB.",
+    "error": "Gagal memuat lirik. Periksa koneksi internet Anda.",
+    "retry": "Coba Lagi"
+  }
+}

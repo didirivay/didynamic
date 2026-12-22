@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metrolist Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="hub.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top-strip">
+        <div class="track-summary">
+          <img id="cover-img" class="cover-thumb" src="icon.svg" width="34" height="34" alt="" />
+          <div class="track-meta">
+            <h1 id="track-title" class="track-title">Metrolist</h1>
+            <p id="track-artist" class="track-artist"></p>
+          </div>
+        </div>
+        <div class="transport-group">
+          <button id="btn-prev" type="button" class="icon-btn" aria-label="Lagu sebelumnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+            </svg>
+          </button>
+          <button id="btn-toggle" type="button" class="icon-btn" aria-label="Putar lagu">
+            <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+          <button id="btn-next" type="button" class="icon-btn" aria-label="Lagu berikutnya">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+            </svg>
+          </button>
+          <button id="btn-open-app" type="button" class="btn-primary">Buka Metrolist</button>
+        </div>
+      </header>
+
+      <nav class="nav-row" aria-label="Metrolist navigation">
+        <div id="hub-tablist" class="subtabs" role="tablist">
+          <button id="tab-search" type="button" role="tab" class="tab-btn" tabindex="0" aria-selected="true" aria-controls="view-search">
+            Cari Lagu
+          </button>
+          <button id="tab-playlists" type="button" role="tab" class="tab-btn" tabindex="-1" aria-selected="false" aria-controls="view-playlists">
+            Playlist
+          </button>
+          <button id="tab-api" type="button" role="tab" class="tab-btn" tabindex="-1" aria-selected="false" aria-controls="view-api">
+            Remote API
+          </button>
+        </div>
+        <div class="status-pill">
+          <span id="api-dot" class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Remote API</span>
+        </div>
+      </nav>
+
+      <p id="hub-alert" class="inline-alert" role="status" hidden></p>
+
+      <main class="panel-body" id="view-search" role="tabpanel" aria-labelledby="tab-search">
+        <div class="search-bar" role="search">
+          <label for="search-input" class="sr-only" id="search-label">Cari di YouTube Music</label>
+          <input id="search-input" type="text" class="text-input" autocomplete="off" placeholder="Ketik judul lagu atau penyanyi..." />
+          <button id="btn-search" type="button" class="btn-primary">Cari</button>
+        </div>
+        <div id="search-results" class="scroll-list"></div>
+      </main>
+
+      <section class="panel-body" id="view-playlists" role="tabpanel" aria-labelledby="tab-playlists" hidden>
+        <div id="playlists-toolbar" class="search-bar">
+          <button id="btn-back-playlists" type="button" class="btn-secondary" hidden>Kembali</button>
+          <button id="btn-refresh-playlists" type="button" class="btn-secondary">Muat Ulang</button>
+        </div>
+        <div id="playlists-results" class="scroll-list"></div>
+      </section>
+
+      <section class="panel-body" id="view-api" role="tabpanel" aria-labelledby="tab-api" hidden>
+        <div class="setup-box">
+          <h2 id="api-guide-title" class="setup-title">Hubungkan Remote API Metrolist</h2>
+          <ol class="setup-steps">
+            <li id="api-step-1"></li>
+            <li id="api-step-2"></li>
+            <li id="api-step-3"></li>
+          </ol>
+          <div class="form-grid">
+            <div class="field-col port-col">
+              <label for="input-port" id="label-port" class="field-label">Port</label>
+              <input id="input-port" type="number" class="text-input" value="8765" min="1" max="65535" />
+            </div>
+            <div class="field-col grow">
+              <label for="input-token" id="label-token" class="field-label">Token Client</label>
+              <input id="input-token" type="password" class="text-input" autocomplete="off" placeholder="Tempel token dari Metrolist..." />
+            </div>
+            <button id="btn-save-api" type="button" class="btn-primary">Simpan &amp; Hubungkan</button>
+          </div>
+          <p id="api-feedback" class="track-artist" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

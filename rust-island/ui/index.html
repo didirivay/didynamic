@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Island for Windows</title>
+  <style>
+/*__INLINE_STYLES__*/
+  </style>
+</head>
+<body>
+  <h1 class="sr-only">Dynamic Island for Metrolist and AI Agents</h1>
+
+  <div id="viewport-stage" class="stage edge-top style-pill">
+    <div id="island-wrap" class="island-wrap">
+      <!-- Concave Notch Ears (active in Dynamic Notch mode, adapted to all 4 edges) -->
+      <span id="ear-left" class="notch-ear ear-left" aria-hidden="true"></span>
+      <span id="ear-right" class="notch-ear ear-right" aria-hidden="true"></span>
+
+      <!-- Pure Black #000 Dynamic Island Body -->
+      <div id="island-shell" class="island-shell" data-expanded="false">
+        <!-- Spinning / Gradient Windows Island Rim Ring -->
+        <span id="rim-ring" class="rim-ring" aria-hidden="true"></span>
+
+        <!-- COMPACT / IDLE VIEW (1:1 windows-dynamic-island MusicCompact / Idle Pill) -->
+        <div id="compact-bar" class="compact-bar" role="button" tabindex="0" aria-label="Open Dynamic Island">
+          <div id="btn-expand-pill" class="compact-left">
+            <div id="compact-art-box" class="artwork compact-artwork">
+              <div id="compact-art-img" class="artwork-img" hidden></div>
+              <svg id="compact-art-icon" class="artwork-fallback-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <div class="compact-meta">
+              <div class="marquee-clip"><span id="compact-title" class="compact-title">Metrolist</span></div>
+              <div id="compact-sub-wrap" class="marquee-clip"><span id="compact-sub" class="compact-sub">Ready to play</span></div>
+            </div>
+          </div>
+
+          <div class="compact-right">
+            <span id="compact-ag-badge" class="compact-agent-orbit" hidden title="AI Agent is active">
+              <span id="compact-ag-ring" class="agent-orbit-ring" aria-hidden="true"></span>
+              <span id="compact-ag-icon" class="agent-orbit-icon" aria-hidden="true"></span>
+            </span>
+            <span id="compact-clock" class="compact-time">0:00</span>
+            <div id="compact-viz" class="viz compact-viz" aria-hidden="true">
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+              <span class="vbar"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AGENT NOTIFICATION POPUP TOAST (Permission Request / User Input / Task Completed) -->
+        <div id="alert-bar" class="alert-bar" role="alert" aria-live="assertive" hidden>
+          <div id="alert-icon-box" class="alert-icon-box" data-kind="done">
+            <svg id="alert-icon-ag" width="18" height="18" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+              <path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" fill="url(#ag_alert_grad)"/>
+              <defs>
+                <linearGradient id="ag_alert_grad" x1="24" y1="28" x2="156" y2="152" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00B95C"/>
+                  <stop offset="36%" stop-color="#FBBC04"/>
+                  <stop offset="68%" stop-color="#FC413D"/>
+                  <stop offset="100%" stop-color="#3186FF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <svg id="alert-icon-generic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>
+            </svg>
+          </div>
+
+          <div id="alert-body-click" class="alert-meta">
+            <div class="alert-top-row">
+              <span id="alert-kind-pill" class="alert-kind-pill" data-kind="done">DONE</span>
+              <span id="alert-agent-name" class="alert-agent-name">Antigravity</span>
+              <span id="alert-session-title" class="alert-session-title"></span>
+            </div>
+            <div id="alert-detail" class="alert-detail">Task completed.</div>
+          </div>
+
+          <div class="alert-actions">
+            <button type="button" id="btn-alert-action" class="alert-action-btn" data-kind="done">View Chat</button>
+            <button type="button" id="btn-alert-dismiss" class="alert-close-btn" aria-label="Dismiss notification" title="Dismiss">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- EXPANDED VIEW (1:1 windows-dynamic-island Content + Bottom Round Icon Dock) -->
+        <div id="expanded-panel" class="expanded-panel" hidden>
+          <!-- Inline notification strip when island is already expanded -->
+          <div id="expanded-alert-banner" class="expanded-alert-banner" role="status" hidden>
+            <span id="exp-alert-pill" class="alert-kind-pill" data-kind="done">DONE</span>
+            <span id="exp-alert-text" class="exp-alert-text"></span>
+            <button type="button" id="btn-exp-alert-action" class="exp-alert-cta">Review</button>
+            <button type="button" id="btn-exp-alert-close" class="exp-alert-x" aria-label="Dismiss notification">×</button>
+          </div>
+
+          <main class="island-content">
+
+            <!-- VIEW 1: MUSIC PANEL (1:1 MusicPanel.tsx) -->
+            <section id="tab-player" class="view-pane music-pane" aria-label="Metrolist Player">
+              <div id="music-empty" class="music-empty" hidden>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+                <div class="music-empty-col">
+                  <span>Nothing playing in Metrolist right now</span>
+                  <button type="button" id="btn-empty-explore" class="pill-cta">Search &amp; Play Songs</button>
+                </div>
+              </div>
+
+              <div id="music-active" class="music-active">
+                <button type="button" id="btn-art-focus" class="hero-art-btn" aria-label="Open Metrolist window" title="Click to open Metrolist">
+                  <div id="hero-art-box" class="artwork hero-artwork">
+                    <div id="hero-art-img" class="artwork-img" hidden></div>
+                    <svg id="hero-art-icon" class="artwork-fallback-icon" viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                    </svg>
+                  </div>
+                  <span class="app-corner-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#ff375f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <div class="music-right-col">
+                  <div class="music-head-row">
+                    <div class="music-titles">
+                      <button type="button" id="btn-title-focus" class="title-link-btn" title="Open Metrolist">
+                        <span class="marquee-clip"><span id="player-title" class="hero-title">Metrolist</span></span>
+                      </button>
+                      <div class="marquee-clip"><span id="player-artist" class="hero-subtitle">Auto-connected</span></div>
+                    </div>
+                    <div id="hero-viz" class="viz hero-viz" aria-hidden="true">
+                      <span class="vbar"></span>
+                      <span class="vbar"></span>
+                      <span class="vbar"></span>
+                      <span class="vbar"></span>
+                      <span class="vbar"></span>
+                    </div>
+                  </div>
+
+                  <div class="progress-row" data-no-drag>
+                    <span id="time-current" class="time-num">0:00</span>
+                    <div id="seek-track" class="seek-track" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <div id="seek-fill" class="seek-fill"></div>
+                    </div>
+                    <span id="time-remaining" class="time-num right">-0:00</span>
+                  </div>
+
+                  <div class="transport-footer">
+                    <div class="controls-cluster">
+                      <button type="button" id="btn-prev" class="transport-btn" aria-label="Previous track">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                      </button>
+                      <button type="button" id="btn-play-toggle" class="transport-btn big" aria-label="Play or pause">
+                        <svg id="icon-main-play" viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                      </button>
+                      <button type="button" id="btn-next" class="transport-btn" aria-label="Next track">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                      </button>
+                    </div>
+
+                    <div class="footer-right-pills" data-no-drag>
+                      <span id="queue-badge" class="micro-pill" hidden>1/1</span>
+                      <div class="vol-pill">
+                        <button type="button" id="btn-mute" class="vol-icon-btn" aria-label="Mute or unmute Metrolist" title="Metrolist volume">
+                          <svg id="icon-vol" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                          </svg>
+                        </button>
+                        <div id="vol-track" class="vol-track" role="slider" tabindex="0" aria-label="Metrolist volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                          <div id="vol-fill" class="vol-fill"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- VIEW 2: SYNCED LYRICS -->
+            <section id="tab-lyrics" class="view-pane lyrics-pane" aria-label="Synced Lyrics" hidden>
+              <div class="pane-head">
+                <span id="lyrics-track-name" class="pane-head-title">Waiting for Metrolist track</span>
+                <span id="lyrics-source-badge" class="micro-pill" hidden>Metrolist DB</span>
+              </div>
+              <div id="lyrics-container" class="lyrics-viewport">
+                <p class="faint-center">Play a song in Metrolist to view instant time-synced lyrics.</p>
+              </div>
+            </section>
+
+            <!-- VIEW 3: METROLIST SEARCH & PLAYLISTS -->
+            <section id="tab-explore" class="view-pane explore-pane" aria-label="Explore Metrolist" hidden>
+              <form id="search-form" class="pill-search-bar">
+                <svg class="search-glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <label for="search-input" class="sr-only">Search songs or artists in Metrolist</label>
+                <input id="search-input" type="search" placeholder="Search songs or artists in Metrolist..." autocomplete="off" />
+                <button type="submit" class="seg-btn active">Search</button>
+                <button type="button" id="btn-show-playlists" class="seg-btn">Playlists</button>
+              </form>
+              <div id="explore-status" class="sub-caption" hidden></div>
+              <div id="explore-list" class="clean-scroll-list" role="list"></div>
+            </section>
+
+            <!-- VIEW 4: MULTI-AGENT AI HUB (Antigravity, Claude, Hermes, Codex, Gemini) -->
+            <section id="tab-antigravity" class="view-pane ag-pane" aria-label="AI Agents Live Chat" hidden>
+              <div id="ai-agent-tabs" class="ai-agent-tabs" role="tablist" aria-label="Select AI Agent"></div>
+
+              <div id="ai-no-enabled-card" class="api-login-card" hidden>
+                <div class="api-login-title">No AI Agents enabled</div>
+                <p class="api-login-sub">Enable Antigravity, Claude, Hermes, or Codex in Settings to start chatting.</p>
+                <button type="button" id="btn-goto-agent-settings" class="seg-btn active">Open Agent Settings</button>
+              </div>
+
+              <!-- API KEY LOGIN PROMPT CARD -->
+              <form id="api-login-card" class="api-login-card" hidden>
+                <div class="api-login-head">
+                  <span id="api-login-badge" class="api-agent-dot"></span>
+                  <span id="api-login-title" class="api-login-title">Connect Hermes via API</span>
+                  <button type="button" id="btn-api-back-local" class="ag-mini-btn" hidden>Use Local App</button>
+                </div>
+                <p id="api-login-desc" class="api-login-sub">Not signed in yet. Enter your API Key to connect directly in Dynamic Island.</p>
+
+                <div class="api-field-col">
+                  <label for="api-key-input" class="ag-inline-lbl">API Key</label>
+                  <div class="api-key-row">
+                    <input id="api-key-input" type="password" placeholder="Enter API Key..." autocomplete="off" />
+                    <button type="button" id="btn-toggle-key-vis" class="ag-mini-btn" aria-label="Show or hide API Key">Show</button>
+                  </div>
+                </div>
+
+                <div class="api-field-col">
+                  <label for="api-baseurl-input" class="ag-inline-lbl">API Endpoint (default or custom router)</label>
+                  <input id="api-baseurl-input" type="text" class="api-url-input" placeholder="https://..." autocomplete="off" />
+                </div>
+
+                <div id="api-login-error" class="ag-live-banner is-error" hidden></div>
+
+                <div class="api-login-actions">
+                  <span class="api-dpapi-note">Encrypted locally with Windows DPAPI</span>
+                  <div class="ag-header-actions">
+                    <button type="button" id="btn-api-disconnect" class="ag-mini-btn" hidden>Disconnect</button>
+                    <button type="submit" id="btn-api-connect" class="alert-action-btn" data-kind="input">Connect API</button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- AUTHENTICATED CHAT & PERMISSION WORKSPACE -->
+              <div id="ai-chat-workspace" class="ai-chat-workspace">
+                <div class="ag-top-cards">
+                  <div class="ag-card ag-main-card">
+                    <div class="ag-brand-row">
+                      <span id="ag-active-agent-icon" class="ag-agent-glyph"></span>
+                      <span id="ag-brand-title" class="ag-brand-title">Antigravity</span>
+                      <span id="ag-run-badge" class="ag-run-pill" hidden>● Running</span>
+                      <div class="ag-header-actions">
+                        <button type="button" id="btn-ag-new-toggle" class="ag-mini-btn" aria-expanded="false" title="Start a new chat session">+ Chat</button>
+                        <button type="button" id="btn-ag-api-manage" class="ag-mini-btn" title="Manage API Key" hidden>API</button>
+                        <button type="button" id="btn-ag-open" class="ag-mini-btn" title="Open application window">App ↗</button>
+                      </div>
+                    </div>
+
+                    <div class="ag-selectors-row">
+                      <div class="ag-dropdown-wrap" id="ag-session-dropdown">
+                        <button type="button" id="ag-session-trigger" class="ag-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select chat session" title="Switch chat session">
+                          <span id="ag-session-label" class="ag-dropdown-label">Loading sessions...</span>
+                          <svg class="ag-dropdown-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                          </svg>
+                        </button>
+                        <div id="ag-session-menu" class="ag-dropdown-menu" role="listbox" aria-label="Chat sessions" hidden></div>
+                      </div>
+
+                      <div class="ag-dropdown-wrap ag-model-dropdown" id="ag-model-dropdown">
+                        <button type="button" id="ag-model-trigger" class="ag-dropdown-btn ag-model-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Switch AI model" title="Switch AI model">
+                          <span id="ag-model-label" class="ag-dropdown-label">Model</span>
+                          <svg class="ag-dropdown-chev" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                          </svg>
+                        </button>
+                        <div id="ag-model-menu" class="ag-dropdown-menu ag-model-menu" role="listbox" aria-label="Available models" hidden></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ag-card ag-stat-card">
+                    <span class="ag-stat-label">TOKENS TODAY</span>
+                    <span id="ag-tokens-num" class="ag-stat-value">0</span>
+                    <span id="ag-tokens-sub" class="ag-stat-sub">Active local sessions</span>
+                  </div>
+                </div>
+
+                <form id="ag-new-form" class="ag-new-drawer" hidden>
+                  <div id="ag-new-workspace-row" class="ag-new-row">
+                    <span class="ag-inline-lbl">Workspace</span>
+                    <div class="ag-dropdown-wrap ag-proj-dropdown" id="ag-project-dropdown">
+                      <button type="button" id="ag-project-trigger" class="ag-inline-drop-btn" aria-haspopup="listbox" aria-expanded="false">
+                        <span id="ag-project-label" class="ag-dropdown-label">Active Workspace</span>
+                        <svg class="ag-dropdown-chev" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                      </button>
+                      <div id="ag-project-menu" class="ag-dropdown-menu" role="listbox" aria-label="Select workspace project" hidden></div>
+                    </div>
+                    <span id="ag-new-model-hint" class="ag-inline-lbl ag-right-hint"></span>
+                  </div>
+                  <div class="ag-new-row">
+                    <label for="ag-new-input" class="sr-only">New task for AI Agent</label>
+                    <input id="ag-new-input" type="text" placeholder="Describe a new task or conversation..." autocomplete="off" />
+                    <button type="submit" class="seg-btn active">Start</button>
+                  </div>
+                </form>
+
+                <div id="ag-running-tasks" class="ag-running-tasks" role="status" aria-live="polite" hidden>
+                  <div class="ag-task-head">
+                    <span id="ag-task-spinner" class="ag-task-spinner" aria-hidden="true"></span>
+                    <span id="ag-task-count" class="ag-task-count">TASKS</span>
+                  </div>
+                  <div id="ag-task-pills" class="ag-task-pills"></div>
+                </div>
+
+                <div class="ag-chat-wrap">
+                  <div id="ag-messages" class="ag-chat-stream" aria-live="polite">
+                    <p class="faint-center">Loading conversation...</p>
+                  </div>
+                  <button type="button" id="btn-ag-scroll-bottom" class="ag-scroll-bottom-btn" hidden aria-label="Scroll to latest message">
+                    ↓ Latest
+                  </button>
+                </div>
+
+                <div id="ag-activity-bar" class="ag-live-banner" hidden></div>
+
+                <form id="ag-reply-form" class="ag-composer">
+                  <label for="ag-reply-input" class="sr-only">Send message to AI Agent</label>
+                  <input id="ag-reply-input" type="text" placeholder="Ask anything or reply directly..." autocomplete="off" />
+                  <button type="submit" id="btn-ag-send" class="ag-send-btn" aria-label="Send message">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </section>
+
+            <!-- VIEW 5: PLACEMENT, APPEARANCE & AI AGENT API CONNECTIONS -->
+            <section id="tab-settings" class="view-pane settings-pane" aria-label="Appearance, Screen Position, and Agent API Settings" hidden>
+              <div class="settings-card">
+                <span class="settings-section-lbl">CONNECT AI AGENTS (API)</span>
+                <div id="settings-agent-toggles" class="agent-toggles-grid"></div>
+              </div>
+
+              <div class="settings-card">
+                <span class="settings-section-lbl">SCREEN POSITION (4 EDGES)</span>
+                <div class="settings-chip-grid">
+                  <button type="button" class="pos-card-btn active" data-edge="top">Top</button>
+                  <button type="button" class="pos-card-btn" data-edge="bottom">Bottom</button>
+                  <button type="button" class="pos-card-btn" data-edge="left">Left</button>
+                  <button type="button" class="pos-card-btn" data-edge="right">Right</button>
+                </div>
+              </div>
+
+              <div class="settings-row-split">
+                <div class="settings-card">
+                  <span class="settings-section-lbl">ISLAND STYLE</span>
+                  <div class="settings-chip-row">
+                    <button type="button" class="pos-card-btn" data-style="notch">Dynamic Notch</button>
+                    <button type="button" class="pos-card-btn active" data-style="pill">Windows Island</button>
+                  </div>
+                </div>
+
+                <div class="settings-card">
+                  <span class="settings-section-lbl">RIM GLOW</span>
+                  <div class="rim-swatches">
+                    <button type="button" class="swatch-btn" data-rim="none" aria-label="Classic Rim" title="Classic"><span class="swatch-dot sw-none"></span></button>
+                    <button type="button" class="swatch-btn active" data-rim="intelligence" aria-label="Intelligence Rim" title="Intelligence"><span class="swatch-dot sw-intelligence"></span></button>
+                    <button type="button" class="swatch-btn" data-rim="aurora" aria-label="Aurora Rim" title="Aurora"><span class="swatch-dot sw-aurora"></span></button>
+                    <button type="button" class="swatch-btn" data-rim="sunset" aria-label="Sunset Rim" title="Sunset"><span class="swatch-dot sw-sunset"></span></button>
+                    <button type="button" class="swatch-btn" data-rim="ocean" aria-label="Ocean Rim" title="Ocean"><span class="swatch-dot sw-ocean"></span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <!-- BOTTOM ROUND-ICON DOCK (1:1 Tabs.tsx from windows-dynamic-island) -->
+          <footer class="bottom-dock">
+            <nav class="dock-icons" aria-label="Dynamic Island Modules">
+              <button type="button" class="dock-tab active" data-tab="player" aria-label="Metrolist Music Player" title="Music">
+                <span class="dock-ring"></span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+              </button>
+
+              <button type="button" class="dock-tab" data-tab="lyrics" aria-label="Synced Lyrics" title="Lyrics">
+                <span class="dock-ring"></span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+              </button>
+
+              <button type="button" class="dock-tab" data-tab="explore" aria-label="Search Songs and Playlists" title="Explore">
+                <span class="dock-ring"></span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </button>
+
+              <button type="button" class="dock-tab" data-tab="antigravity" aria-label="AI Agents Chat" title="AI Agents">
+                <span class="dock-ring"></span>
+                <svg width="15" height="15" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                  <path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" fill="#3186FF"/>
+                </svg>
+                <span id="tab-ag-live" class="dock-live-dot" hidden></span>
+              </button>
+
+              <button type="button" class="dock-tab gear-tab" data-tab="settings" aria-label="Settings" title="Settings">
+                <span class="dock-ring"></span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </nav>
+
+            <button type="button" id="btn-pin" class="dock-pin-btn" aria-pressed="false" aria-label="Pin Dynamic Island open" title="Pin open">
+              <svg id="icon-pin" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0-4 1 1 0 0 1 1 1z"/>
+              </svg>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+//__INLINE_SCRIPT__
+  </script>
+</body>
+</html>

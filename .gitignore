@@ -1,0 +1,34 @@
+# Rahasia: jangan pernah diunggah
+/keystore/*
+!/keystore/README.md
+*.jks
+*.keystore
+signing.properties
+.env
+.env.*
+
+# Data pribadi dan token lokal
+/island/*
+!/island/WebView2Loader.dll
+/island-plugin/state/
+/island-state.json
+
+# Hasil build dan alat
+/.toolchains/
+/app/
+/dist/
+/backup/
+/build-logs/
+/build-log.txt
+/Didynamic.exe
+/didynamic-installer-*.exe
+/didynamic-android-*.apk
+/rust-island/target/
+/macos-island/.build/
+/metrolist-kmp/local.properties
+*.apk
+*.aab
+
+# Sistem
+.DS_Store
+Thumbs.db

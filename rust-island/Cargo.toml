@@ -1,0 +1,58 @@
+[package]
+name = "metrolist-dynamic-island"
+version = "2.0.0"
+edition = "2021"
+
+[lib]
+name = "metrolist_dynamic_island"
+path = "src/lib.rs"
+
+[[bin]]
+name = "metrolist-dynamic-island"
+path = "src/main.rs"
+
+[[bin]]
+name = "Didynamic"
+path = "src/bin/didynamic.rs"
+
+[[bin]]
+name = "didynamic-installer"
+path = "src/bin/didynamic_installer.rs"
+
+[dependencies]
+tao = "0.38"
+wry = "0.58"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+base64 = "0.22"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+    "Foundation",
+    "Storage_Streams",
+    "Media_Control",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_Networking_WinHttp",
+    "Win32_System_Com",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_Storage_FileSystem",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_HiDpi",
+]
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+panic = "abort"

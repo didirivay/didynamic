@@ -1,0 +1,78 @@
+name: Build Didynamic macOS DMG
+
+# Manual only: macOS runners use up private-repository minutes ten times faster.
+on:
+  workflow_dispatch:
+
+jobs:
+  build-macos-dmg:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Didynamic repository
+        uses: actions/checkout@v4
+
+      - name: Drop the Windows-only JDK paths
+        run: sed -i '' '/C:\/Users\//d' metrolist-kmp/gradle.properties
+
+      - name: Set up JDK 25 for Compose Multiplatform
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build and test native SwiftUI macOS Island
+        working-directory: macos-island
+        run: |
+          swift test
+          swift build -c release
+
+      - name: Generate Logo 4D Didynamic.icns
+        run: |
+          mkdir -p /tmp/Didynamic.iconset
+          SRC="logos/didynamic-logo-final.png"
+          for sz in 16 32 128 256 512; do
+            sips -z $sz $sz "$SRC" --out "/tmp/Didynamic.iconset/icon_${sz}x${sz}.png"
+            dbl=$((sz * 2))
+            sips -z $dbl $dbl "$SRC" --out "/tmp/Didynamic.iconset/icon_${sz}x${sz}@2x.png"
+          done
+          iconutil -c icns /tmp/Didynamic.iconset -o metrolist-kmp/desktopApp/src/desktopMain/resources/logo.icns
+
+      - name: Build Didynamic KMP macOS application bundle
+        working-directory: metrolist-kmp
+        run: |
+          chmod +x gradlew
+          ./gradlew :desktopApp:createReleaseDistributable --no-daemon
+
+      - name: Bundle DidynamicMacIsland into unified Didynamic.app and package DMG
+        run: |
+          APP_SRC=$(find metrolist-kmp/desktopApp/build/compose/binaries/main-release/app -maxdepth 1 -name "*.app" | head -n 1)
+          mkdir -p dist/dmg-stage
+          cp -R "$APP_SRC" "dist/dmg-stage/Didynamic.app"
+          cp "macos-island/.build/release/DidynamicMacIsland" "dist/dmg-stage/Didynamic.app/Contents/MacOS/DidynamicMacIsland"
+          chmod +x "dist/dmg-stage/Didynamic.app/Contents/MacOS/DidynamicMacIsland"
+
+          MAIN_BIN=$(defaults read "$(pwd)/dist/dmg-stage/Didynamic.app/Contents/Info" CFBundleExecutable)
+          mv "dist/dmg-stage/Didynamic.app/Contents/MacOS/$MAIN_BIN" "dist/dmg-stage/Didynamic.app/Contents/MacOS/${MAIN_BIN}-Player"
+          cat << 'EOF' > "dist/dmg-stage/Didynamic.app/Contents/MacOS/$MAIN_BIN"
+          #!/bin/bash
+          DIR="$(cd "$(dirname "$0")" && pwd)"
+          "$DIR/DidynamicMacIsland" >/dev/null 2>&1 &
+          ISLAND_PID=$!
+          trap 'kill $ISLAND_PID 2>/dev/null || true' EXIT
+          "$DIR/$(basename "$0")-Player" "$@"
+          EOF
+          chmod +x "dist/dmg-stage/Didynamic.app/Contents/MacOS/$MAIN_BIN"
+          ln -s /Applications dist/dmg-stage/Applications
+
+          hdiutil create \
+            -volname "Didynamic" \
+            -srcfolder dist/dmg-stage \
+            -ov \
+            -format UDZO \
+            "dist/Didynamic-macOS-universal-v0.1.0.dmg"
+
+      - name: Upload Didynamic macOS DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Didynamic-macOS-universal-v0.1.0
+          path: dist/Didynamic-macOS-universal-v0.1.0.dmg

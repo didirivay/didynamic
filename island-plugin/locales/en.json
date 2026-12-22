@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "name": "Metrolist",
+    "description": "Search songs, play library playlists, read synced lyrics, and focus Metrolist right from Dynamic Island."
+  },
+  "hub": {
+    "title": "Metrolist",
+    "openApp": "Open Metrolist",
+    "prevTrack": "Previous track",
+    "playTrack": "Play",
+    "pauseTrack": "Pause",
+    "nextTrack": "Next track",
+    "tabSearch": "Search Songs",
+    "tabPlaylists": "Playlists",
+    "tabApi": "Remote API",
+    "searchLabel": "Search YouTube Music",
+    "searchPlaceholder": "Song title or artist...",
+    "searchButton": "Search",
+    "searchIdle": "Type a song title or artist to play directly in Metrolist.",
+    "searching": "Searching songs in Metrolist...",
+    "noResults": "No matching songs found. Try another keyword.",
+    "playlistsLoading": "Loading your Metrolist playlists...",
+    "playlistsEmpty": "No playlists found in your Metrolist library yet.",
+    "backToPlaylists": "Back to Playlists",
+    "playNow": "Play",
+    "shufflePlay": "Shuffle",
+    "refresh": "Refresh",
+    "songsUnit": "songs",
+    "noTrack": "Metrolist is ready. Pick a song or press Play.",
+    "apiConnected": "API Connected",
+    "apiSetupNeeded": "Connect Remote API",
+    "apiGuideTitle": "Connect Metrolist Remote API (One-Time Setup)",
+    "apiStep1": "1. Open Metrolist, go to Settings > Integrations > Remote API.",
+    "apiStep2": "2. Enable Remote API, click Add client, and copy the generated token.",
+    "apiStep3": "3. Paste the token below and click Save & Connect.",
+    "portLabel": "Port",
+    "tokenLabel": "Client Bearer Token",
+    "tokenPlaceholder": "Paste token from Metrolist...",
+    "saveConnect": "Save & Connect",
+    "saving": "Connecting..."
+  },
+  "lyrics": {
+    "title": "Lyrics",
+    "idle": "Play a song in Metrolist to view live synced lyrics.",
+    "loading": "Fetching synced lyrics...",
+    "instrumental": "Instrumental track (no vocals).",
+    "notFound": "Lyrics are not available on LRCLIB for this track yet.",
+    "error": "Could not load lyrics right now.",
+    "retry": "Retry"
+  }
+}

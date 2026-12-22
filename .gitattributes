@@ -1,0 +1,12 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+gradlew text eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.exe binary
+*.dll binary
+*.jar binary
+*.jks binary
